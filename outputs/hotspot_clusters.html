@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_d56b0b30775a554fc324f3d6c6af6659 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_d56b0b30775a554fc324f3d6c6af6659" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_d56b0b30775a554fc324f3d6c6af6659 = L.map(
+                "map_d56b0b30775a554fc324f3d6c6af6659",
+                {
+                    center: [39.98, -75.15],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_b7ff31fb6a19d2ea51f016e57a6baea2 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_b7ff31fb6a19d2ea51f016e57a6baea2.addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+            var circle_marker_891fc7090562c051ba7f7bd7f6321505 = L.circleMarker(
+                [39.95733128019324, -75.15656596618358],
+                {"bubblingMouseEvents": true, "color": "#b10026", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b10026", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_5dda92b06582caeae4fc4884d2a59716 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_381814cd24c8fd62c0e9dfd44b604653 = $(`<div id="html_381814cd24c8fd62c0e9dfd44b604653" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #1</b><br>Total crashes: 207<br>Severe crashes: 6 (2.9%)<br>Fatalities: 1<br>Center: (39.95733, -75.15657)</div>`)[0];
+                popup_5dda92b06582caeae4fc4884d2a59716.setContent(html_381814cd24c8fd62c0e9dfd44b604653);
+            
+        
+
+        circle_marker_891fc7090562c051ba7f7bd7f6321505.bindPopup(popup_5dda92b06582caeae4fc4884d2a59716)
+        ;
+
+        
+    
+    
+            var circle_marker_2c2cad90a65f5893a5ddc6b99daa2cbc = L.circleMarker(
+                [39.96019965168539, -75.17920383146067],
+                {"bubblingMouseEvents": true, "color": "#b10026", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b10026", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_9e38ad7034553946951f6da0f8cb2397 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_fdb877cc23796bb4e56e15b542a321ed = $(`<div id="html_fdb877cc23796bb4e56e15b542a321ed" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #2</b><br>Total crashes: 89<br>Severe crashes: 3 (3.4%)<br>Fatalities: 0<br>Center: (39.96020, -75.17920)</div>`)[0];
+                popup_9e38ad7034553946951f6da0f8cb2397.setContent(html_fdb877cc23796bb4e56e15b542a321ed);
+            
+        
+
+        circle_marker_2c2cad90a65f5893a5ddc6b99daa2cbc.bindPopup(popup_9e38ad7034553946951f6da0f8cb2397)
+        ;
+
+        
+    
+    
+            var circle_marker_a335e41700e987825009981c2e8d03fa = L.circleMarker(
+                [40.00583566666667, -75.07509703030303],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 21.200000000000003, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_65152470c00f67ccaf2c33320a610475 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_2b83db8b414c85bb7128257ea36f5de0 = $(`<div id="html_2b83db8b414c85bb7128257ea36f5de0" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #3</b><br>Total crashes: 33<br>Severe crashes: 2 (6.1%)<br>Fatalities: 0<br>Center: (40.00584, -75.07510)</div>`)[0];
+                popup_65152470c00f67ccaf2c33320a610475.setContent(html_2b83db8b414c85bb7128257ea36f5de0);
+            
+        
+
+        circle_marker_a335e41700e987825009981c2e8d03fa.bindPopup(popup_65152470c00f67ccaf2c33320a610475)
+        ;
+
+        
+    
+    
+            var circle_marker_020b778273b5b3f161c0742a97c917db = L.circleMarker(
+                [39.97886159090909, -75.15794754545455],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.8, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_cb9ac16ae4fca9625bef56d08a2b94c5 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_a672b7b16042fffa60c2c75b3be3ca16 = $(`<div id="html_a672b7b16042fffa60c2c75b3be3ca16" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #4</b><br>Total crashes: 22<br>Severe crashes: 2 (9.1%)<br>Fatalities: 0<br>Center: (39.97886, -75.15795)</div>`)[0];
+                popup_cb9ac16ae4fca9625bef56d08a2b94c5.setContent(html_a672b7b16042fffa60c2c75b3be3ca16);
+            
+        
+
+        circle_marker_020b778273b5b3f161c0742a97c917db.bindPopup(popup_cb9ac16ae4fca9625bef56d08a2b94c5)
+        ;
+
+        
+    
+    
+            var circle_marker_a9d7f3f2c8f8f1092dd87b2c2a47db59 = L.circleMarker(
+                [39.90896961111111, -75.14961838888888],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.2, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_ebf7ee50e00090badcc62c5d6c125020 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_3913c0f123212a9606992cdb13bac636 = $(`<div id="html_3913c0f123212a9606992cdb13bac636" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #5</b><br>Total crashes: 18<br>Severe crashes: 2 (11.1%)<br>Fatalities: 0<br>Center: (39.90897, -75.14962)</div>`)[0];
+                popup_ebf7ee50e00090badcc62c5d6c125020.setContent(html_3913c0f123212a9606992cdb13bac636);
+            
+        
+
+        circle_marker_a9d7f3f2c8f8f1092dd87b2c2a47db59.bindPopup(popup_ebf7ee50e00090badcc62c5d6c125020)
+        ;
+
+        
+    
+    
+            var circle_marker_3ee1d367ceb54b06023494fa539a9ea1 = L.circleMarker(
+                [40.00349273333333, -75.1949388],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.0, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_f3195608cb5063bd20af4c9bc746c63a = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_8c9b4500b8ebc67c608c5789abfb4c71 = $(`<div id="html_8c9b4500b8ebc67c608c5789abfb4c71" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #6</b><br>Total crashes: 15<br>Severe crashes: 2 (13.3%)<br>Fatalities: 1<br>Center: (40.00349, -75.19494)</div>`)[0];
+                popup_f3195608cb5063bd20af4c9bc746c63a.setContent(html_8c9b4500b8ebc67c608c5789abfb4c71);
+            
+        
+
+        circle_marker_3ee1d367ceb54b06023494fa539a9ea1.bindPopup(popup_f3195608cb5063bd20af4c9bc746c63a)
+        ;
+
+        
+    
+    
+            var circle_marker_70d35294eea085a3016f5bf66b975d51 = L.circleMarker(
+                [39.982300366666664, -75.20738639999999],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20.0, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_47722ae66a2f500c43b8014480c5cbde = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_fa29c810ef7171503f3cf027996473f4 = $(`<div id="html_fa29c810ef7171503f3cf027996473f4" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #7</b><br>Total crashes: 30<br>Severe crashes: 1 (3.3%)<br>Fatalities: 0<br>Center: (39.98230, -75.20739)</div>`)[0];
+                popup_47722ae66a2f500c43b8014480c5cbde.setContent(html_fa29c810ef7171503f3cf027996473f4);
+            
+        
+
+        circle_marker_70d35294eea085a3016f5bf66b975d51.bindPopup(popup_47722ae66a2f500c43b8014480c5cbde)
+        ;
+
+        
+    
+    
+            var circle_marker_b1b061f9066ae7142bdf1944a3aaed8b = L.circleMarker(
+                [39.93245142857143, -75.19964957142858],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.4, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_2af88b9b6b81d2eb2c16ce8e0a775212 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_adeb1a8e59d270612d48c17cd3117bbc = $(`<div id="html_adeb1a8e59d270612d48c17cd3117bbc" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #8</b><br>Total crashes: 21<br>Severe crashes: 1 (4.8%)<br>Fatalities: 0<br>Center: (39.93245, -75.19965)</div>`)[0];
+                popup_2af88b9b6b81d2eb2c16ce8e0a775212.setContent(html_adeb1a8e59d270612d48c17cd3117bbc);
+            
+        
+
+        circle_marker_b1b061f9066ae7142bdf1944a3aaed8b.bindPopup(popup_2af88b9b6b81d2eb2c16ce8e0a775212)
+        ;
+
+        
+    
+    
+            var circle_marker_e7319a0b1ee3a9a1ababbcca3b78bb59 = L.circleMarker(
+                [39.997254047619045, -75.0819940952381],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.4, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_03b0dd688fa3259f59a50f551beaab3d = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_78549b18ff859d37592a9b3e44b7cfdf = $(`<div id="html_78549b18ff859d37592a9b3e44b7cfdf" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #9</b><br>Total crashes: 21<br>Severe crashes: 1 (4.8%)<br>Fatalities: 0<br>Center: (39.99725, -75.08199)</div>`)[0];
+                popup_03b0dd688fa3259f59a50f551beaab3d.setContent(html_78549b18ff859d37592a9b3e44b7cfdf);
+            
+        
+
+        circle_marker_e7319a0b1ee3a9a1ababbcca3b78bb59.bindPopup(popup_03b0dd688fa3259f59a50f551beaab3d)
+        ;
+
+        
+    
+    
+            var circle_marker_2952b6eb19384c2f94f215230f511f75 = L.circleMarker(
+                [39.9786722631579, -75.20290363157895],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.600000000000001, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_5aab839a88257a1602a2281c6c931b5c = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_c301f38596a6194ebabad2c4fd9ca027 = $(`<div id="html_c301f38596a6194ebabad2c4fd9ca027" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #10</b><br>Total crashes: 19<br>Severe crashes: 1 (5.3%)<br>Fatalities: 0<br>Center: (39.97867, -75.20290)</div>`)[0];
+                popup_5aab839a88257a1602a2281c6c931b5c.setContent(html_c301f38596a6194ebabad2c4fd9ca027);
+            
+        
+
+        circle_marker_2952b6eb19384c2f94f215230f511f75.bindPopup(popup_5aab839a88257a1602a2281c6c931b5c)
+        ;
+
+        
+    
+    
+            var circle_marker_07b91c3543895adb1cab183f1fbc42bf = L.circleMarker(
+                [39.960595, -75.19056525],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.4, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_1112a8a92253afd875465ef67ff9cef2 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_96761d2a0cf1a3a89f8c5731b6ac5df9 = $(`<div id="html_96761d2a0cf1a3a89f8c5731b6ac5df9" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #11</b><br>Total crashes: 16<br>Severe crashes: 1 (6.2%)<br>Fatalities: 0<br>Center: (39.96059, -75.19057)</div>`)[0];
+                popup_1112a8a92253afd875465ef67ff9cef2.setContent(html_96761d2a0cf1a3a89f8c5731b6ac5df9);
+            
+        
+
+        circle_marker_07b91c3543895adb1cab183f1fbc42bf.bindPopup(popup_1112a8a92253afd875465ef67ff9cef2)
+        ;
+
+        
+    
+    
+            var circle_marker_acd4be85a7d3227039e4471547a9c767 = L.circleMarker(
+                [39.91217913333333, -75.1734632],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.0, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_1bc1e0256eb3b497faa9cab09efaee8c = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_5dd0f7816904870de3d913b4cf70ab9e = $(`<div id="html_5dd0f7816904870de3d913b4cf70ab9e" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #12</b><br>Total crashes: 15<br>Severe crashes: 1 (6.7%)<br>Fatalities: 0<br>Center: (39.91218, -75.17346)</div>`)[0];
+                popup_1bc1e0256eb3b497faa9cab09efaee8c.setContent(html_5dd0f7816904870de3d913b4cf70ab9e);
+            
+        
+
+        circle_marker_acd4be85a7d3227039e4471547a9c767.bindPopup(popup_1bc1e0256eb3b497faa9cab09efaee8c)
+        ;
+
+        
+    
+    
+            var circle_marker_04d5cc26f0ad03b21b9b2800bb1cdc0e = L.circleMarker(
+                [39.995972, -75.1972716],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.0, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_ceab5a562ccf28b174d8cb01003c0d3e = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_ae45b711b32b5c8a9113d969c4906026 = $(`<div id="html_ae45b711b32b5c8a9113d969c4906026" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #13</b><br>Total crashes: 15<br>Severe crashes: 1 (6.7%)<br>Fatalities: 0<br>Center: (39.99597, -75.19727)</div>`)[0];
+                popup_ceab5a562ccf28b174d8cb01003c0d3e.setContent(html_ae45b711b32b5c8a9113d969c4906026);
+            
+        
+
+        circle_marker_04d5cc26f0ad03b21b9b2800bb1cdc0e.bindPopup(popup_ceab5a562ccf28b174d8cb01003c0d3e)
+        ;
+
+        
+    
+    
+            var circle_marker_9d15854e9f9d454f82e5c57a056c25b7 = L.circleMarker(
+                [40.001307399999995, -75.15241986666666],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.0, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_d96ba35483ca41c45a704dc36d968c23 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_07074e87b658bdf46675735e5c7321d4 = $(`<div id="html_07074e87b658bdf46675735e5c7321d4" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #14</b><br>Total crashes: 15<br>Severe crashes: 1 (6.7%)<br>Fatalities: 0<br>Center: (40.00131, -75.15242)</div>`)[0];
+                popup_d96ba35483ca41c45a704dc36d968c23.setContent(html_07074e87b658bdf46675735e5c7321d4);
+            
+        
+
+        circle_marker_9d15854e9f9d454f82e5c57a056c25b7.bindPopup(popup_d96ba35483ca41c45a704dc36d968c23)
+        ;
+
+        
+    
+    
+            var circle_marker_928c9ed4d72723c3c0b3a0c292b65a5b = L.circleMarker(
+                [40.039038550724634, -75.00872363768116],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_5f3339698a4f7257a9b91d6258d994d1 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_6f75d7a4aadfd2ee40e888b8470be526 = $(`<div id="html_6f75d7a4aadfd2ee40e888b8470be526" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #15</b><br>Total crashes: 69<br>Severe crashes: 0 (0.0%)<br>Fatalities: 0<br>Center: (40.03904, -75.00872)</div>`)[0];
+                popup_5f3339698a4f7257a9b91d6258d994d1.setContent(html_6f75d7a4aadfd2ee40e888b8470be526);
+            
+        
+
+        circle_marker_928c9ed4d72723c3c0b3a0c292b65a5b.bindPopup(popup_5f3339698a4f7257a9b91d6258d994d1)
+        ;
+
+        
+    
+    
+            var circle_marker_e91f1d80ea8846d44e6569796c6dc805 = L.circleMarker(
+                [39.97344852631579, -75.19414556140352],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 28, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_653193469bd02adbc85f03a172a2a4ee = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_d5b2cc2d2c671e7b7ce4e21ec37684a6 = $(`<div id="html_d5b2cc2d2c671e7b7ce4e21ec37684a6" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #16</b><br>Total crashes: 57<br>Severe crashes: 0 (0.0%)<br>Fatalities: 0<br>Center: (39.97345, -75.19415)</div>`)[0];
+                popup_653193469bd02adbc85f03a172a2a4ee.setContent(html_d5b2cc2d2c671e7b7ce4e21ec37684a6);
+            
+        
+
+        circle_marker_e91f1d80ea8846d44e6569796c6dc805.bindPopup(popup_653193469bd02adbc85f03a172a2a4ee)
+        ;
+
+        
+    
+    
+            var circle_marker_f8f10a9d154df6f579ac76bbee060c73 = L.circleMarker(
+                [39.9679658, -75.130776525],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 24.0, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_4f0962585a3fbdc10a0a30cafa718da0 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_5e81603d2180935b66d051f6edfe0994 = $(`<div id="html_5e81603d2180935b66d051f6edfe0994" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #17</b><br>Total crashes: 40<br>Severe crashes: 0 (0.0%)<br>Fatalities: 0<br>Center: (39.96797, -75.13078)</div>`)[0];
+                popup_4f0962585a3fbdc10a0a30cafa718da0.setContent(html_5e81603d2180935b66d051f6edfe0994);
+            
+        
+
+        circle_marker_f8f10a9d154df6f579ac76bbee060c73.bindPopup(popup_4f0962585a3fbdc10a0a30cafa718da0)
+        ;
+
+        
+    
+    
+            var circle_marker_b51cbd4a936a398fb58dc95087e0e7e3 = L.circleMarker(
+                [40.00891514285714, -75.06780057142858],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19.200000000000003, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_2e04cf70f4a272c32678753f832ed40e = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_2fe7e51202244c085f8a897d25ea67b2 = $(`<div id="html_2fe7e51202244c085f8a897d25ea67b2" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #18</b><br>Total crashes: 28<br>Severe crashes: 0 (0.0%)<br>Fatalities: 0<br>Center: (40.00892, -75.06780)</div>`)[0];
+                popup_2e04cf70f4a272c32678753f832ed40e.setContent(html_2fe7e51202244c085f8a897d25ea67b2);
+            
+        
+
+        circle_marker_b51cbd4a936a398fb58dc95087e0e7e3.bindPopup(popup_2e04cf70f4a272c32678753f832ed40e)
+        ;
+
+        
+    
+    
+            var circle_marker_5c2d15c202d3f1c2ee08dff5eda4d2cf = L.circleMarker(
+                [40.020724208333334, -75.14818558333333],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.6, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_1c253b2fb5e836214df8f6d0be98e0cd = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_72caf61c077e5beedafc4480aba75f3e = $(`<div id="html_72caf61c077e5beedafc4480aba75f3e" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #19</b><br>Total crashes: 24<br>Severe crashes: 0 (0.0%)<br>Fatalities: 0<br>Center: (40.02072, -75.14819)</div>`)[0];
+                popup_1c253b2fb5e836214df8f6d0be98e0cd.setContent(html_72caf61c077e5beedafc4480aba75f3e);
+            
+        
+
+        circle_marker_5c2d15c202d3f1c2ee08dff5eda4d2cf.bindPopup(popup_1c253b2fb5e836214df8f6d0be98e0cd)
+        ;
+
+        
+    
+    
+            var circle_marker_02ea71b897ad9f324547a3d0ec8ee48a = L.circleMarker(
+                [39.94525758333334, -75.19056320833333],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.6, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_4aa1f57f878d20153a9395520cd64b4e = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_7847aa97707d931fbd7610254fbc74cd = $(`<div id="html_7847aa97707d931fbd7610254fbc74cd" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #20</b><br>Total crashes: 24<br>Severe crashes: 0 (0.0%)<br>Fatalities: 0<br>Center: (39.94526, -75.19056)</div>`)[0];
+                popup_4aa1f57f878d20153a9395520cd64b4e.setContent(html_7847aa97707d931fbd7610254fbc74cd);
+            
+        
+
+        circle_marker_02ea71b897ad9f324547a3d0ec8ee48a.bindPopup(popup_4aa1f57f878d20153a9395520cd64b4e)
+        ;
+
+        
+    
+    
+            var circle_marker_8b537d5b217e03aff19fd85002df8a75 = L.circleMarker(
+                [40.04392991304348, -75.00280495652173],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.200000000000003, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_c9e5dfd2b221f2234a91e757fa8862b5 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_f464c63dfb264caf372cf841b4c032dc = $(`<div id="html_f464c63dfb264caf372cf841b4c032dc" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #21</b><br>Total crashes: 23<br>Severe crashes: 0 (0.0%)<br>Fatalities: 0<br>Center: (40.04393, -75.00280)</div>`)[0];
+                popup_c9e5dfd2b221f2234a91e757fa8862b5.setContent(html_f464c63dfb264caf372cf841b4c032dc);
+            
+        
+
+        circle_marker_8b537d5b217e03aff19fd85002df8a75.bindPopup(popup_c9e5dfd2b221f2234a91e757fa8862b5)
+        ;
+
+        
+    
+    
+            var circle_marker_ab918639a83437f9e969ecb7226a246c = L.circleMarker(
+                [40.04982945454545, -74.99359522727273],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.8, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_8e9952c1134c1de0c48a1337fca16e66 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_b753b287737c6bd8238ee58386612390 = $(`<div id="html_b753b287737c6bd8238ee58386612390" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #22</b><br>Total crashes: 22<br>Severe crashes: 0 (0.0%)<br>Fatalities: 0<br>Center: (40.04983, -74.99360)</div>`)[0];
+                popup_8e9952c1134c1de0c48a1337fca16e66.setContent(html_b753b287737c6bd8238ee58386612390);
+            
+        
+
+        circle_marker_ab918639a83437f9e969ecb7226a246c.bindPopup(popup_8e9952c1134c1de0c48a1337fca16e66)
+        ;
+
+        
+    
+    
+            var circle_marker_3944227daa9f2fae1f19fcf363cc3d32 = L.circleMarker(
+                [40.00767561904762, -75.2013589047619],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.4, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_f629671f464320923b2350920ee2ba0e = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_364c2ba3f85e77de14c18d35cf582c77 = $(`<div id="html_364c2ba3f85e77de14c18d35cf582c77" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #23</b><br>Total crashes: 21<br>Severe crashes: 0 (0.0%)<br>Fatalities: 0<br>Center: (40.00768, -75.20136)</div>`)[0];
+                popup_f629671f464320923b2350920ee2ba0e.setContent(html_364c2ba3f85e77de14c18d35cf582c77);
+            
+        
+
+        circle_marker_3944227daa9f2fae1f19fcf363cc3d32.bindPopup(popup_f629671f464320923b2350920ee2ba0e)
+        ;
+
+        
+    
+    
+            var circle_marker_bbff4040596f0184c06a144e6bb3092a = L.circleMarker(
+                [39.93862145, -75.19811200000001],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.0, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_0ea23ebba99f5763a8d5a5a11d1dd0b4 = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_79f29abec696660ea5cdf6be3f0bb994 = $(`<div id="html_79f29abec696660ea5cdf6be3f0bb994" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #24</b><br>Total crashes: 20<br>Severe crashes: 0 (0.0%)<br>Fatalities: 0<br>Center: (39.93862, -75.19811)</div>`)[0];
+                popup_0ea23ebba99f5763a8d5a5a11d1dd0b4.setContent(html_79f29abec696660ea5cdf6be3f0bb994);
+            
+        
+
+        circle_marker_bbff4040596f0184c06a144e6bb3092a.bindPopup(popup_0ea23ebba99f5763a8d5a5a11d1dd0b4)
+        ;
+
+        
+    
+    
+            var circle_marker_85006948b6f6666ee9a8701f87745552 = L.circleMarker(
+                [39.984252, -75.09646515789474],
+                {"bubblingMouseEvents": true, "color": "#fc4e2a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc4e2a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.600000000000001, "stroke": true, "weight": 3}
+            ).addTo(map_d56b0b30775a554fc324f3d6c6af6659);
+        
+    
+        var popup_a95315de421e0a6491462c9d2f34c65a = L.popup({
+  "maxWidth": 240,
+});
+
+        
+            
+                var html_ec79d90f60d0c38ff1177967789ef755 = $(`<div id="html_ec79d90f60d0c38ff1177967789ef755" style="width: 100.0%; height: 100.0%;"><b>Hotspot Rank #25</b><br>Total crashes: 19<br>Severe crashes: 0 (0.0%)<br>Fatalities: 0<br>Center: (39.98425, -75.09647)</div>`)[0];
+                popup_a95315de421e0a6491462c9d2f34c65a.setContent(html_ec79d90f60d0c38ff1177967789ef755);
+            
+        
+
+        circle_marker_85006948b6f6666ee9a8701f87745552.bindPopup(popup_a95315de421e0a6491462c9d2f34c65a)
+        ;
+
+        
+    
+</script>
+</html>
