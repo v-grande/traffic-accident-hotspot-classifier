@@ -93,13 +93,18 @@ def find_hotspots(
 
 def build_cluster_map(hotspots: pd.DataFrame, out_path: Path, top_n: int = 25) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    m = folium.Map(location=[39.98, -75.15], zoom_start=11, tiles="CartoDB positron")
+
+        m = folium.Map(
+        location=[39.98, -75.15],
+        zoom_start=11,
+        tiles="Esri.WorldStreetMap",
+    )
+
 
     top_spots = hotspots.head(top_n)
     for rank, row in top_spots.iterrows():
         color = "#b10026" if row["severe_crashes"] >= 3 else "#fc4e2a"
         radius = min(8 + row["total_crashes"] * 0.4, 28)
-
         popup_html = (
             f"<b>Hotspot Rank #{rank + 1}</b><br>"
             f"Total crashes: {int(row['total_crashes'])}<br>"
@@ -107,7 +112,6 @@ def build_cluster_map(hotspots: pd.DataFrame, out_path: Path, top_n: int = 25) -
             f"Fatalities: {int(row['fatal_count'])}<br>"
             f"Center: ({row['center_lat']:.5f}, {row['center_lon']:.5f})"
         )
-
         folium.CircleMarker(
             location=[row["center_lat"], row["center_lon"]],
             radius=radius,
@@ -120,6 +124,7 @@ def build_cluster_map(hotspots: pd.DataFrame, out_path: Path, top_n: int = 25) -
 
     m.save(out_path)
     print(f"Saved cluster map to {out_path}")
+
 
 
 def main() -> None:
