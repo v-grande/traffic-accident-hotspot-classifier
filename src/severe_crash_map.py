@@ -31,7 +31,6 @@ PHILLY_BOUNDS = {"lat": (39.85, 40.15), "lon": (-75.30, -74.93)}  # sanity box
 
 DAY_NAMES = {1: "Sun", 2: "Mon", 3: "Tue", 4: "Wed", 5: "Thu", 6: "Fri", 7: "Sat"}
 
-# Same weather codes as hotspot_analysis.py -- verify against PennDOT's data dictionary
 WEATHER = {
     1: "Blowing sand/dirt", 2: "Blowing snow", 3: "Clear", 4: "Cloudy",
     5: "Fog/smog/smoke", 6: "Freezing rain", 7: "Rain", 8: "Severe crosswinds",
